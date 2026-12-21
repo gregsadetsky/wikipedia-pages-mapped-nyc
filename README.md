@@ -33,7 +33,7 @@ map: https://wikipedia-pages-mapped-nyc.srv-d794d6214e294698.ondis.co
 ## know before using
 
 - manhattan only, for now.
-- it has mistakes. two hand read samples of 200 at step 3 were about 3% wrong, before step 4. after step 4, about 110 rows were read where the model disagreed with earlier hand written rules, and the model was right in nearly all of them. no random sample of the final file has been counted.
+- it has mistakes. a random sample of 200 published rows was read against the article text: 1 had the wrong address (0.5%), about 4 had a doubtful connection (2%). 200 is a small sample, so the real share of wrong addresses could be up to 2 or 3%.
 - an address is missed when no number near it exists today, or when the article never names new york.
 - the connection is the model's reading of one sentence.
 
