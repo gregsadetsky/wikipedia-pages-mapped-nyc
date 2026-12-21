@@ -1,10 +1,32 @@
 # wikipedia-pages-mapped-nyc
 
-every street address in manhattan that an english wikipedia article mentions, as geojson.
+every street address in new york city that an english wikipedia article mentions, as geojson. manhattan is done, the other four boroughs are in progress.
 
 map: https://wikipedia-pages-mapped-nyc.srv-d794d6214e294698.ondis.co
 
-## the file
+## all five boroughs (in progress)
+
+`nyc-addresses-in-wikipedia.geojson`: 8,357 points from 7,405 articles, with a `borough` on each. manhattan 6,641, brooklyn 967, bronx 331, queens 297, staten island 121.
+
+this file is not complete: the model has read 40,646 of the 58,394 candidates so far (70%). for manhattan alone, the file below still has more.
+
+```json
+{"type": "Feature",
+ "geometry": {"type": "Point", "coordinates": [-73.861448, 40.754597]},
+ "properties": {
+   "address": "34-56 107th Street",
+   "borough": "Queens",
+   "approximate": false,
+   "articles": [{"title": "Louis Armstrong House",
+                 "url": "https://en.wikipedia.org/wiki/Louis_Armstrong_House",
+                 "connection": ["someone_lived_there"]}]}}
+```
+
+what is different from the manhattan run: the same street and number often exist in several boroughs ("350 Fifth Avenue" is in manhattan and in brooklyn), so the model also answers one yes/no per borough, and a mention is kept only when one borough is clear and the city lists the address there. queens numbers ("34-56") are read as one house number.
+
+170 random rows outside manhattan were read against the text: 2 were in the wrong place, both marked approximate. one of the two causes is fixed.
+
+## the manhattan file
 
 `manhattan-addresses-in-wikipedia.geojson`: 8,176 points, from 8,923 articles. no wikipedia text, only where and which articles.
 
@@ -32,7 +54,7 @@ map: https://wikipedia-pages-mapped-nyc.srv-d794d6214e294698.ondis.co
 
 ## know before using
 
-- manhattan only, for now.
+- the map still shows manhattan only.
 - it has mistakes. a random sample of 200 published rows was read against the article text: 1 had the wrong address (0.5%), about 4 had a doubtful connection (2%). 200 is a small sample, so the real share of wrong addresses could be up to 2 or 3%.
 - an address is missed when no number near it exists today, or when the article never names new york.
 - the connection is the model's reading of one sentence.
