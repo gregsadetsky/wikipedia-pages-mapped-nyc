@@ -1,14 +1,14 @@
 # wikipedia-pages-mapped-nyc
 
-every street address in new york city that an english wikipedia article mentions, as geojson. manhattan is done, the other four boroughs are in progress.
+every street address in new york city that an english wikipedia article mentions, as geojson.
 
-map: https://wikipedia-pages-mapped-nyc.srv-d794d6214e294698.ondis.co
+map: https://nycwikipedia.greg.technology
 
-## all five boroughs (in progress)
+## all five boroughs
 
-`nyc-addresses-in-wikipedia.geojson`: 8,357 points from 7,405 articles, with a `borough` on each. manhattan 6,641, brooklyn 967, bronx 331, queens 297, staten island 121.
+`nyc-addresses-in-wikipedia.geojson`: 10,957 points from 10,588 articles, with a `borough` on each. manhattan 8,596, brooklyn 1,330, bronx 459, queens 404, staten island 168. `approximate` is true for 2,198.
 
-this file is not complete: the model has read 40,646 of the 58,394 candidates so far (70%). for manhattan alone, the file below still has more.
+156,619 candidates in the dump, 58,394 where the city lists the address (or a neighbour of it) in at least one borough, all of them read by the model. an address written as a range ("255-257 Pearl Street") keeps the range as its label here.
 
 ```json
 {"type": "Feature",
@@ -24,9 +24,9 @@ this file is not complete: the model has read 40,646 of the 58,394 candidates so
 
 what is different from the manhattan run: the same street and number often exist in several boroughs ("350 Fifth Avenue" is in manhattan and in brooklyn), so the model also answers one yes/no per borough, and a mention is kept only when one borough is clear and the city lists the address there. queens numbers ("34-56") are read as one house number.
 
-170 random rows outside manhattan were read against the text: 2 were in the wrong place, both marked approximate. one of the two causes is fixed.
+282 random rows outside manhattan were read against the text: 2 were in the wrong place, both marked approximate. one of the two causes is fixed.
 
-## the manhattan file
+## the manhattan file (the first run, kept as it was)
 
 `manhattan-addresses-in-wikipedia.geojson`: 8,176 points, from 8,923 articles. no wikipedia text, only where and which articles.
 
@@ -54,7 +54,7 @@ what is different from the manhattan run: the same street and number often exist
 
 ## know before using
 
-- the map still shows manhattan only.
+- the map shows the five borough file.
 - it has mistakes. a random sample of 200 published rows was read against the article text: 1 had the wrong address (0.5%), about 4 had a doubtful connection (2%). 200 is a small sample, so the real share of wrong addresses could be up to 2 or 3%.
 - an address is missed when no number near it exists today, or when the article never names new york.
 - the connection is the model's reading of one sentence.
